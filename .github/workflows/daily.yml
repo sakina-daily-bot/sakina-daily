@@ -1,0 +1,56 @@
+name: Sakina daily short
+
+on:
+  schedule:
+    # 15:00 Cairo time (UTC+2) every day
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and the Amiri font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-amiri
+
+      - name: Install Python deps
+        run: pip install requests
+
+      - name: Generate the short
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python generate.py
+
+      - name: Upload to YouTube (Sakina channel)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python upload.py out/short.mp4 out/meta.json
+
+      - name: Keep the generated copy as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sakina-short
+          path: out/
+          retention-days: 14
+
+      - name: Advance the rotation state
+        run: |
+          git config user.name "sakina-bot"
+          git config user.email "sakina-bot@users.noreply.github.com"
+          git add state.json
+          git commit -m "state: next passage" || echo "no change"
+          git push
