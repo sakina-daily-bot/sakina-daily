@@ -19,10 +19,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install ffmpeg and the Amiri font
+      - name: Tools and the Amiri font
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-amiri
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg || true
+          ffmpeg -version | head -1
+          mkdir -p "$HOME/.fonts"
+          curl -fsSL -o "$HOME/.fonts/Amiri-Regular.ttf" \
+            https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf
+          curl -fsSL -o "$HOME/.fonts/Amiri-Bold.ttf" \
+            https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Bold.ttf || true
+          fc-cache -f
+          fc-list | grep -ci amiri
 
       - name: Install Python deps
         run: pip install requests
