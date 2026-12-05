@@ -28,6 +28,23 @@ def access_token():
     return r.json()["access_token"]
 
 
+CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"
+EXPECTED_CHANNEL = "سكينة"
+
+
+def verify_channel(token):
+    """Refuse to upload unless the token really belongs to the Sakina channel."""
+    r = requests.get(CHANNELS_URL, headers={"Authorization": f"Bearer {token}"}, timeout=60)
+    r.raise_for_status()
+    items = r.json().get("items") or []
+    if not items:
+        raise SystemExit("No YouTube channel on this token - aborting, nothing uploaded.")
+    title = items[0]["snippet"]["title"]
+    print("token channel:", title, items[0]["id"])
+    if EXPECTED_CHANNEL not in title:
+        raise SystemExit(f"Wrong channel '{title}' - aborting, nothing uploaded.")
+
+
 def main(video_path, meta_path):
     meta = json.load(open(meta_path))
     body = {
@@ -43,6 +60,7 @@ def main(video_path, meta_path):
         },
     }
     token = access_token()
+    verify_channel(token)
     h = {"Authorization": f"Bearer {token}",
          "Content-Type": "application/json; charset=UTF-8",
          "X-Upload-Content-Type": "video/mp4",
