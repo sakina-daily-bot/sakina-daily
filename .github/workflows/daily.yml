@@ -54,6 +54,7 @@ jobs:
         run: python upload.py out/short.mp4 out/meta.json
 
       - name: 7-day channel health check (read-only)
+        continue-on-error: true
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -74,7 +75,8 @@ jobs:
           git config user.name "sakina-bot"
           git config user.email "sakina-bot@users.noreply.github.com"
           mkdir -p health
-          cp out/health.txt health/latest.txt
-          git add state.json health/latest.txt
+          if [ -f out/health.txt ]; then cp out/health.txt health/latest.txt; fi
+          git add state.json
+          if [ -f health/latest.txt ]; then git add health/latest.txt; fi
           git commit -m "state: next passage + 7-day health" || echo "no change"
           git push
