@@ -255,11 +255,12 @@ def build_meta(surah_name, passage, ayahs, reciter, pixabay_used):
         desc = f"تلاوة خاشعة من سورة {surah_name}، الآيات {rng}."
     source = f"📖 سورة {surah_name} — الآيات {rng}"
     voice = f"🎙 التلاوة بصوت: {RECITER_NAMES[reciter]}"
+    credit = "📚 النص والتلاوة من AlQuran Cloud"
     bg_line = "🎬 الخلفية: Pixabay" if pixabay_used else ""
     tags = ["قرآن", "تلاوة", "سكينة", "قرآن كريم", "اذكار", "استغفار",
             "quran", "recitation", "islam", "shorts", f"سورة {surah_name}"]
     hashtags = " ".join("#" + t.replace(" ", "_") for t in tags)
-    description = "\n".join(x for x in [desc, "", source, voice, bg_line, "", hashtags] if x != "")
+    description = "\n".join(x for x in [desc, "", source, voice, credit, bg_line, "", hashtags] if x != "")
     return {"title": title, "description": description, "tags": tags,
             "categoryId": "27"}
 
