@@ -29,7 +29,8 @@ def access_token():
 
 
 CHANNELS_URL = "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true"
-EXPECTED_CHANNEL = "سكينة"
+EXPECTED_CHANNEL_ID = "UCitHC4FTu-wXFSffxCcn6Mg"  # سكينة - immutable channel ID
+EXPECTED_CHANNEL = "سكينة"  # secondary check only
 
 
 def verify_channel(token):
@@ -39,10 +40,16 @@ def verify_channel(token):
     items = r.json().get("items") or []
     if not items:
         raise SystemExit("No YouTube channel on this token - aborting, nothing uploaded.")
+    chan_id = items[0]["id"]
     title = items[0]["snippet"]["title"]
-    print("token channel:", title, items[0]["id"])
+    print("token channel:", title, chan_id)
+    # The channel ID never changes, even if the channel is renamed, so this is
+    # the check that actually matters. The title check is a second safety net.
+    if chan_id != EXPECTED_CHANNEL_ID:
+        raise SystemExit(
+            f"Wrong channel id '{chan_id}' ({title}) - aborting, nothing uploaded.")
     if EXPECTED_CHANNEL not in title:
-        raise SystemExit(f"Wrong channel '{title}' - aborting, nothing uploaded.")
+        print(f"note: channel title is '{title}', not '{EXPECTED_CHANNEL}' - continuing on id match")
 
 
 def main(video_path, meta_path):
