@@ -53,6 +53,15 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python upload.py out/short.mp4 out/meta.json
 
+      - name: 7-day channel health check (read-only)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python healthcheck.py
+          cat out/health.txt >> "$GITHUB_STEP_SUMMARY"
+
       - name: Keep the generated copy as a build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -64,6 +73,8 @@ jobs:
         run: |
           git config user.name "sakina-bot"
           git config user.email "sakina-bot@users.noreply.github.com"
-          git add state.json
-          git commit -m "state: next passage" || echo "no change"
+          mkdir -p health
+          cp out/health.txt health/latest.txt
+          git add state.json health/latest.txt
+          git commit -m "state: next passage + 7-day health" || echo "no change"
           git push
