@@ -34,7 +34,8 @@ RECITER_NAMES = {
 BISMILLAH = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
 GAP = 0.35          # silence between ayahs, seconds
 INTRO = 0.8         # silence before the first ayah
-TAIL = 0.6          # silence after the last ayah
+TAIL = 4.2          # silence after the last ayah (room for the subscribe line)
+SUBSCRIBE = "اشترك في القناة ليصلك كل يوم"   # explicit ask, one short sentence
 
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
@@ -156,6 +157,8 @@ def make_ass(surah_name, passage, ayahs, times, total, path):
     events = [
         f"Dialogue: 0,0:00:00.00,{ts(min(2.5, total))},Head,,0,0,0,,{ass_escape(header)}",
         f"Dialogue: 0,0:00:00.00,{ts(total)},Foot,,0,0,0,,سكينة",
+        # Explicit subscribe ask on the last screen, after the recitation ends.
+        f"Dialogue: 0,{ts(max(0.0, total - 3.6))},{ts(total)},Sub,,0,0,0,,{ass_escape(SUBSCRIBE)}",
     ]
     for ayah, (start, end) in zip(ayahs, times):
         txt = f"{ayah['text']} ﴿{ar_num(ayah['numberInSurah'])}﴾"
@@ -173,6 +176,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Main,Amiri,58,&H00FFFFFF,&H00FFFFFF,&H80000000,&H80000000,0,0,0,0,100,100,0,0,1,4,1,5,60,60,0,1
 Style: Head,Amiri,44,&H00F0E6C8,&H00FFFFFF,&H80000000,&H80000000,0,0,0,0,100,100,0,0,1,3,0,8,40,40,140,1
 Style: Foot,Amiri,40,&H00C8C8C8,&H00FFFFFF,&H80000000,&H80000000,0,0,0,0,100,100,0,0,1,3,0,2,40,40,120,1
+Style: Sub,Amiri,84,&H00FFFFFF,&H00FFFFFF,&H00241407,&H80241407,1,0,0,0,100,100,0,0,1,4,2,2,60,60,330,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -253,14 +257,14 @@ def build_meta(surah_name, passage, ayahs, reciter, pixabay_used):
     else:
         title = f"تلاوة هادئة من سورة {surah_name} 🌙"
         desc = f"تلاوة خاشعة من سورة {surah_name}، الآيات {rng}."
+    # Surah/ayah citation only: the verse source stays, the reciter's name and
+    # the audio API are not written into the description.
     source = f"📖 سورة {surah_name} — الآيات {rng}"
-    voice = f"🎙 التلاوة بصوت: {RECITER_NAMES[reciter]}"
-    credit = "📚 النص والتلاوة من AlQuran Cloud"
     bg_line = "🎬 الخلفية: Pixabay" if pixabay_used else ""
     tags = ["قرآن", "تلاوة", "سكينة", "قرآن كريم", "اذكار", "استغفار",
             "quran", "recitation", "islam", "shorts", f"سورة {surah_name}"]
     hashtags = " ".join("#" + t.replace(" ", "_") for t in tags)
-    description = "\n".join(x for x in [desc, "", source, voice, credit, bg_line, "", hashtags] if x != "")
+    description = "\n".join(x for x in [desc, "", source, bg_line, "", hashtags] if x != "")
     return {"title": title, "description": description, "tags": tags,
             "categoryId": "27"}
 
