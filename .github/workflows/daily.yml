@@ -2,8 +2,13 @@ name: Sakina daily short
 
 on:
   schedule:
-    # 15:00 Cairo time (UTC+2) every day
-    - cron: "0 13 * * *"
+    # 15:07 Cairo time (UTC+2). The minute is deliberately off the hour: GitHub
+    # delays scheduled runs during the top-of-the-hour load spike.
+    - cron: "7 13 * * *"
+    # Catch-up slot at 18:37 Cairo. upload.py refuses to publish when one of our
+    # videos already went up in the last 8 hours, so this is a no-op on a normal
+    # day and a safety net if the 15:07 slot is ever missed.
+    - cron: "37 16 * * *"
   workflow_dispatch:
 
 permissions:
