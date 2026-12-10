@@ -1,4 +1,6 @@
-Sakina 7-day health (2026-12-02 to 2026-12-09): 15 video(s)
+Sakina 7-day health (2026-12-03 to 2026-12-10): 8 video(s)
+  n7B60-HDCWk  2026-12-10 04:59Z  privacy=public  upload=processed  region=not returned (means unrestricted)
+      أول رجب.. شهر من الأربعة الحرم
   pqKSNBLYzDI  2026-12-09 13:49Z  privacy=public  upload=processed  region=not returned (means unrestricted)
       تلاوة هادئة من سورة التِّينِ 🌙
   5GAKeLlk80c  2026-12-09 11:52Z  privacy=public  upload=processed  region=not returned (means unrestricted)
@@ -13,20 +15,4 @@ Sakina 7-day health (2026-12-02 to 2026-12-09): 15 video(s)
       تلاوة هادئة من سورة الإِخۡلَاصِ 🌙
   hQEjdHrvR14  2026-12-05 22:02Z  privacy=public  upload=processed  region=not returned (means unrestricted)
       تلاوة هادئة من سورة ٱلْفَاتِحَةِ 🌙
-  LS4ZPsFxmR0  2026-12-03 08:49Z  privacy=private  upload=processed  region=not returned (means unrestricted)
-      فإن مع العسر يسرا | سورة الشرح | سكينة ٤ #shorts
-  ZdFa3YbbJvc  2026-12-03 08:49Z  privacy=private  upload=processed  region=not returned (means unrestricted)
-      فإن مع العسر يسرا | سورة الشرح | سكينة ٣ #shorts
-  a9XxY9l0TSM  2026-12-03 08:48Z  privacy=private  upload=processed  region=not returned (means unrestricted)
-      فإن مع العسر يسرا | سورة الشرح | سكينة ٢ #shorts
-  2tCAsLJyeC8  2026-12-03 09:02Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      كيف نستقبل رجب بما ثبت | سكينة #shorts
-  V8INJ40thTc  2026-12-03 09:02Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      صم من الحرم | الصيام في الأشهر الحرم | سكينة #shorts
-  OayeCF2bv7c  2026-12-03 09:02Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      الأشهر الحرم | آية التوبة | سكينة #shorts
-  GYYRdSMk89w  2026-12-03 09:01Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      الأشهر الحرم | كيف نستقبل رجب بما ثبت | سكينة
-  UTN9eHggBKg  2026-12-02 22:14Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      اليوم ٤ | الدعاء للوالدين | تأمل من القرآن الكريم #shorts
-  verdict: ATTENTION: LS4ZPsFxmR0 is private; ZdFa3YbbJvc is private; a9XxY9l0TSM is private
+  verdict: all public, all processed, no region restrictions
