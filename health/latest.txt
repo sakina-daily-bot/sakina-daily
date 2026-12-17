@@ -1,4 +1,4 @@
-Sakina 7-day health (2026-12-09 to 2026-12-16): 8 video(s)
+Sakina 7-day health (2026-12-10 to 2026-12-17): 7 video(s)
   s5cMGUFYJFM  2026-12-16 13:58Z  privacy=public  upload=processed  region=not returned (means unrestricted)
       تلاوة هادئة من سورة آلِ عِمۡرَانَ 🌙
   m7EIUv5cYI8  2026-12-15 14:56Z  privacy=public  upload=processed  region=not returned (means unrestricted)
@@ -13,6 +13,4 @@ Sakina 7-day health (2026-12-09 to 2026-12-16): 8 video(s)
       تلاوة هادئة من سورة البَقَرَةِ 🌙
   hVMda62aQF0  2026-12-10 14:59Z  privacy=public  upload=processed  region=not returned (means unrestricted)
       تلاوة هادئة من سورة الضُّحَىٰ 🌙
-  n7B60-HDCWk  2026-12-10 04:59Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      أول رجب.. شهر من الأربعة الحرم
   verdict: all public, all processed, no region restrictions
