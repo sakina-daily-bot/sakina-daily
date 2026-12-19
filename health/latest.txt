@@ -1,4 +1,6 @@
 Sakina 7-day health (2026-12-12 to 2026-12-19): 7 video(s)
+  ECpX7JehJaU  2026-12-19 13:42Z  privacy=public  upload=processed  region=not returned (means unrestricted)
+      تلاوة هادئة من سورة المَاعُونِ 🌙
   6YpMMCEpXLY  2026-12-18 13:55Z  privacy=public  upload=processed  region=not returned (means unrestricted)
       تلاوة هادئة من سورة هُودٍ 🌙
   QVrOEbkAuRw  2026-12-17 13:59Z  privacy=public  upload=processed  region=not returned (means unrestricted)
@@ -11,6 +13,4 @@ Sakina 7-day health (2026-12-12 to 2026-12-19): 7 video(s)
       تلاوة هادئة من سورة لُقۡمَانَ 🌙
   PltEdAHFGMk  2026-12-13 14:31Z  privacy=public  upload=processed  region=not returned (means unrestricted)
       تلاوة هادئة من سورة إِبۡرَاهِيمَ 🌙
-  qnwACncsZUo  2026-12-12 14:31Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      تلاوة هادئة من سورة الزُّمَرِ 🌙
   verdict: all public, all processed, no region restrictions
