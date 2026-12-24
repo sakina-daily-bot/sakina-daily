@@ -61,18 +61,14 @@ SAME_DAY_HOURS = 8          # one of ours this recent means today is already don
 
 
 def published_recently(token):
-    """True when one of this pipeline's videos already went up in the last hours.
-
-    A scheduled run can fire late; if a manual run already published today's
-    video, that late run must not post a second one.
-    """
+    """Return the ID of a matching pipeline video from the last 8 hours."""
     h = {"Authorization": f"Bearer {token}"}
     r = requests.get(SEARCH_URL, headers=h, timeout=60)
     r.raise_for_status()
     ids = [i["id"]["videoId"] for i in r.json().get("items", [])
            if i.get("id", {}).get("videoId")]
     if not ids:
-        return False
+        return None
     r = requests.get(VIDEOS_URL + ",".join(ids), headers=h, timeout=60)
     r.raise_for_status()
     now = datetime.now(timezone.utc)
@@ -82,9 +78,17 @@ def published_recently(token):
         if age_h < SAME_DAY_HOURS and OUR_MARKER in it["snippet"]["description"]:
             print(f"already published {age_h:.1f}h ago ({it['id']}) - "
                   "today is done, nothing uploaded")
-            return True
-    return False
+            return it["id"]
+    return None
 
+
+def write_current_video_id(meta_path, video_id):
+    if not video_id:
+        return
+    out_dir = os.path.dirname(meta_path) or "."
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "current_video_id.txt"), "w", encoding="utf-8") as f:
+        f.write(video_id + "\n")
 
 def main(video_path, meta_path):
     meta = json.load(open(meta_path))
@@ -102,7 +106,9 @@ def main(video_path, meta_path):
     }
     token = access_token()
     verify_channel(token)
-    if published_recently(token):
+    recent_id = published_recently(token)
+    if recent_id:
+        write_current_video_id(meta_path, recent_id)
         return
     h = {"Authorization": f"Bearer {token}",
          "Content-Type": "application/json; charset=UTF-8",
@@ -116,6 +122,7 @@ def main(video_path, meta_path):
                           headers={"Content-Type": "video/mp4"}, timeout=900)
     r2.raise_for_status()
     vid = r2.json().get("id")
+    write_current_video_id(meta_path, vid)
     print("uploaded: https://www.youtube.com/shorts/" + str(vid))
 
 
