@@ -43,6 +43,14 @@ def build_block():
     r.raise_for_status()
     ids = [i["id"]["videoId"] for i in r.json().get("items", [])
            if i.get("id", {}).get("videoId")]
+    current_id_path = os.path.join(os.path.dirname(OUT), "current_video_id.txt")
+    try:
+        with open(current_id_path, encoding="utf-8") as f:
+            current_id = f.read().strip()
+    except FileNotFoundError:
+        current_id = ""
+    if current_id and current_id not in ids:
+        ids.insert(0, current_id)
     if not ids:
         return [f"Sakina {DAYS}-day health ({since:%Y-%m-%d} to {now:%Y-%m-%d}): "
                 "no uploads found - the API returned an empty list."]
