@@ -1,16 +1,1 @@
-Sakina 7-day health (2026-12-18 to 2026-12-25): 7 video(s)
-  6vNPXER6Iqs  2026-12-25 13:55Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      تلاوة هادئة من سورة القَدۡرِ 🌙
-  zuYhgirGHAE  2026-12-24 14:02Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      تلاوة هادئة من سورة العَصۡرِ 🌙
-  XgAVK28m560  2026-12-23 14:01Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      تلاوة هادئة من سورة الفَلَقِ 🌙
-  No8jxjQyiAg  2026-12-22 14:09Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      تلاوة هادئة من سورة ٱلْفَاتِحَةِ 🌙
-  QnIqii9ifNw  2026-12-21 14:05Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      تلاوة هادئة من سورة الرَّحۡمَٰن 🌙
-  s3gn6fUXIIY  2026-12-20 13:56Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      تلاوة هادئة من سورة القَارِعَةِ 🌙
-  ECpX7JehJaU  2026-12-19 13:42Z  privacy=public  upload=processed  region=not returned (means unrestricted)
-      تلاوة هادئة من سورة المَاعُونِ 🌙
-  verdict: all public, all processed, no region restrictions
+Sakina 7-day health: could not run - HTTPError: 400 Client Error: Bad Request for url: https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id=WusTULw1zT4,6vNPXER6Iqs,zuYhgirGHAE,XgAVK28m560,No8jxjQyiAg,QnIqii9ifNw,s3gn6fUXIIY,ECpX7JehJaU,6YpMMCEpXLY,QVrOEbkAuRw,s5cMGUFYJFM,m7EIUv5cYI8,PDZEwIi2WSU,PltEdAHFGMk,qnwACncsZUo,ZWNvns7F5pk,hVMda62aQF0,n7B60-HDCWk,pqKSNBLYzDI,5GAKeLlk80c,HBeMablgYuU,vobVWEcB3Ug,U1xQ4Mw8yrc,0zFy_NJVO_o,hQEjdHrvR14,LS4ZPsFxmR0,ZdFa3YbbJvc,a9XxY9l0TSM,2tCAsLJyeC8,V8INJ40thTc,OayeCF2bv7c,GYYRdSMk89w,UTN9eHggBKg,LAZEWP_Zoq0,LbgcoqooP4U,p466GWtpt9I,ePHdcql-_UM,yu6xvghjZxk,nfvr3SXfrvI,KtvoEhwkef0,PvJCbu-xhE0,6JWocDWTbeI,0LeRRKN7jLo,2CIooOKnbnA,9g7B4QY09K4,gamMt_bPTUs,uZaDfrziuQw,jS5xj1GjBhs,kYL2TOFWDVo,bzaYzor7kAg,Pq4lAM8vpp4
